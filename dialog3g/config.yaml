@@ -1,0 +1,33 @@
+name: Dialog 3G Meter
+version: 1.5.0
+slug: dialog3g
+description: Decode the Master Meter Dialog 3G water meter and publish gallons
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+init: false
+usb: true
+hassio_api: true
+homeassistant_api: true
+map:
+  - share:rw
+ports:
+  8434/tcp: 8434
+ports_description:
+  8434/tcp: Latest readings at /latest
+services:
+  - mqtt:want
+options:
+  frequency_mhz: 916.0
+  sample_rate: 1000000
+  gain: "38.6"
+  debug: true
+  save_bursts: true
+schema:
+  frequency_mhz: float(900,950)
+  sample_rate: int(250000,3200000)
+  gain: str
+  debug: bool
+  save_bursts: bool
